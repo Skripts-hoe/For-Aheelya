@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Aheelya Singh</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #e0bbfd 0%, #228B22 100%);
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            max-width: 450px;
+            z-index: 10;
+            backdrop-filter: blur(5px);
+        }
+
+        .recipient-name {
+            font-size: 1.2rem;
+            color: #4a148c;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            display: block;
+            font-weight: bold;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 300px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #d63384;
+            margin-top: 0;
+            font-size: 1.6rem;
+        }
+
+        #finalMessage {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .love-text {
+            font-size: 2.5rem;
+            color: #e74c3c;
+            font-weight: bold;
+            margin: 20px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        .sender-name {
+            font-size: 1.3rem;
+            color: #1a4314;
+            font-weight: bold;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        #yesBtn { background-color: #2ecc71; color: white; z-index: 100; }
+        #noBtn { background-color: #e74c3c; color: white; }
+    </style>
+</head>
+<body>
+
+    <audio id="valentineMusic">
+        <source src="https://archive.org/download/harry-styles-golden-official-audio/Harry%20Styles%20-%20Golden%20%28Official%20Audio%29.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container" id="mainContainer">
+        <span class="recipient-name" id="toLabel">To: Aheelya Singh</span>
+        
+        <div class="gif-container">
+            <img id="displayGif" src="https://media3.giphy.com/media/v1.Y2lkPTc5MGI3NjExeDh6eHM4cnV2eHRweTZkMTg4NDY1OWQ3aWJnNGc0YXMzZXMwMDF6OCZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/HSCZMUa1ao17h7l5mg/giphy.gif" alt="Wait for it...">
+        </div>
+
+        <h1 id="questionText">Will you be my Valentine? 💖</h1>
+        
+        <div id="finalMessage">
+            <div class="love-text">I LOVE YOU</div>
+            <div class="sender-name">From: Rayhaan Saib</div>
+        </div>
+
+        <div class="buttons" id="buttonGroup">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">No</button>
+        </div>
+    </div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionText = document.getElementById('questionText');
+        const displayGif = document.getElementById('displayGif');
+        const finalMessage = document.getElementById('finalMessage');
+        const toLabel = document.getElementById('toLabel');
+        const music = document.getElementById('valentineMusic');
+
+        const noPhrases = [
+            "No", "Are you sure? 🥺", "Aheelya, please? ✨", 
+            "Don't do this!", "Think about it again!", 
+            "I'll be so sad...", "Pretty please? 💔"
+        ];
+
+        let noCount = 0;
+
+        noBtn.addEventListener('click', () => {
+            noCount++;
+            if (noCount < noPhrases.length) {
+                noBtn.innerText = noPhrases[noCount];
+            } else {
+                noBtn.innerText = "Just say yes! 😉";
+            }
+            const newSize = 1 + (noCount * 0.5); 
+            yesBtn.style.transform = `scale(${newSize})`;
+        });
+
+        yesBtn.addEventListener('click', () => {
+            // Start music at 1 minute and 7 seconds (67 seconds)
+            music.currentTime = 67;
+            music.play();
+
+            // UI Changes
+            toLabel.style.visibility = 'hidden'; 
+            questionText.innerText = "YAY! Happy Valentine's Day!";
+            
+            // New "Yes" GIF
+            displayGif.src = "https://media2.giphy.com/media/v1.Y2lkPTc5MGI3NjExYjMyYXMwcnhkbDk1MXM3cjQxZXY1OHc5dzFhdmNydDF3ZjJwdGgzZyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/0ivzm1DKtLBCtSSMNH/giphy.gif";
+            
+            document.getElementById('buttonGroup').style.display = 'none';
+            finalMessage.style.display = 'flex';
+        });
+    </script>
+</body>
+</html>
